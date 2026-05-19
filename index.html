@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>FocusPoint | Premium Home Tuition Bureau - Saidpur-Ghazipur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1a1a2e;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e65c2e;
+            border-radius: 10px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .main-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 4px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover .main-logo {
+            transform: scale(1.08);
+        }
+        
+        .logo h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #111;
+        }
+        
+        .logo span {
+            font-size: 0.72rem;
+            display: block;
+            font-weight: 500;
+            color: #e65c2e;
+        }
+        /* Desktop Navigation */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        .nav-list li a {
+            text-decoration: none;
+            color: #1a1a2e;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .nav-list li a::before {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #e65c2e, #f39c12);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-list li a:hover::before,
+        .nav-list li a.active::before {
+            width: 70%;
+        }
+
+        .nav-list li a:hover {
+            background: rgba(230, 92, 46, 0.1);
+            color: #e65c2e;
+        }
+
+        .nav-list li a.active {
+            color: #e65c2e;
+            background: rgba(230, 92, 46, 0.08);
+        }
+
+        .btn-enquiry-nav {
+            background: linear-gradient(135deg, #e65c2e, #f39c12);
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(230, 92, 46, 0.3);
+        }
+
+        .btn-enquiry-nav::before {
+            display: none;
+        }
+
+        .btn-enquiry-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 92, 46, 0.4);
+            background: linear-gradient(135deg, #d5552a, #e88c10);
+        }
+
+        /* Hamburger Menu Button */
+        .hamburger {
+            display: none;
+            background: linear-gradient(135deg, #e65c2e, #f39c12);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1001;
+            box-shadow: 0 4px 12px rgba(230, 92, 46, 0.3);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background: white;
+            margin: 5px auto;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            padding: 100px 30px 40px;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-list {
+            list-style: none;
+        }
+
+        .mobile-menu-list li {
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.active .mobile-menu-list li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .mobile-menu-list li:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-menu-list li:nth-child(2) { transition-delay: 0.15s; }
+        .mobile-menu-list li:nth-child(3) { transition-delay: 0.2s; }
+        .mobile-menu-list li:nth-child(4) { transition-delay: 0.25s; }
+        .mobile-menu-list li:nth-child(5) { transition-delay: 0.3s; }
+
+        .mobile-menu-list li a {
+            text-decoration: none;
+            color: #1a1a2e;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: block;
+            padding: 12px 0;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .mobile-menu-list li a:hover,
+        .mobile-menu-list li a.active {
+            color: #e65c2e;
+            transform: translateX(10px);
+        }
+
+        .mobile-btn-enquiry {
+            background: linear-gradient(135deg, #e65c2e, #f39c12);
+            color: white !important;
+            padding: 14px 20px !important;
+            border-radius: 50px !important;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .mobile-menu-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 30px;
+            right: 30px;
+            text-align: center;
+        }
+
+        .mobile-menu-footer p {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 15px;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #fdf8f5 0%, #fff5f0 100%);
+            min-height: 100vh;
+            padding: 120px 5% 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(230, 92, 46, 0.12);
+            color: #e65c2e;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1a1a2e, #e65c2e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 35px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e65c2e;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e65c2e, #f39c12);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(230, 92, 46, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(230, 92, 46, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e65c2e;
+            color: #e65c2e;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: #e65c2e;
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.12);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .floating-card i {
+            font-size: 35px;
+            color: #e65c2e;
+        }
+
+        /* Section Common */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a2e;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            max-width: 650px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 45px rgba(230, 92, 46, 0.12);
+            border-color: rgba(230, 92, 46, 0.2);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(230, 92, 46, 0.1), rgba(243, 156, 18, 0.1));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .feature-icon i {
+            font-size: 40px;
+            color: #e65c2e;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about-section {
+            background: #fefaf8;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .about-list {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .about-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .about-list i {
+            color: #e65c2e;
+            font-size: 1.2rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #e65c2e, #f39c12);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a2e, #2d2d5e);
+            color: white;
+        }
+
+        .contact-section .section-title,
+        .contact-section .section-subtitle {
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-info-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-info-card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #f39c12;
+        }
+
+        .contact-info-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .contact-info-card a {
+            color: #f39c12;
+            text-decoration: none;
+        }
+
+        /* Form Section */
+        .form-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e65c2e;
+            box-shadow: 0 0 0 3px rgba(230, 92, 46, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #e65c2e, #f39c12);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(230, 92, 46, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f0f1a;
+            color: #888;
+            padding: 50px 5% 30px;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col a {
+            color: #888;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #e65c2e;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Floating Elements */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 45px;
+            height: 45px;
+            background: #e65c2e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Animation */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* AI Chatbot Styles - added without changing existing style */
+        .ai-chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 105px;
+            z-index: 101;
+        }
+
+        .chatbot-toggle {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #e65c2e, #f39c12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(230, 92, 46, 0.4);
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 26px;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            transform: scale(0);
+            opacity: 0;
+            transform-origin: bottom right;
+            pointer-events: none;
+            z-index: 102;
+        }
+
+        .chatbot-window.open {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #e65c2e, #f39c12);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            font-size: 1rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chatbot-header i {
+            font-size: 1.2rem;
+        }
+
+        .chatbot-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .chatbot-close:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            max-width: 85%;
+        }
+
+        .message.ai {
+            align-items: flex-start;
+        }
+
+        .message.user {
+            align-items: flex-end;
+            margin-left: auto;
+        }
+
+        .message-bubble {
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .message.ai .message-bubble {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 4px;
+            color: #1a1a2e;
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, #e65c2e, #f39c12);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chatbot-input-area {
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .chatbot-input-area input:focus {
+            border-color: #e65c2e;
+        }
+
+        .chatbot-send {
+            background: linear-gradient(135deg, #e65c2e, #f39c12);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chatbot-send:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .ai-chatbot {
+                right: 80px;
+                bottom: 20px;
+            }
+            .chatbot-window {
+                width: 320px;
+                right: 10px;
+                bottom: 90px;
+            }
+            .whatsapp-float {
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero {
+                padding: 100px 5% 50px;
+            }
+
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .stat-item {
+                text-align: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-wrapper {
+                padding: 30px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .floating-card {
+                display: none;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .floating-card {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header id="header">
+    <div class="header-container">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="logo.jpg" alt="FocusPoint Logo" class="main-logo">
+            </div>
+        
+            <h1>
+                FocusPoint<br>
+                <span>Home Tuition Bureau</span>
+            </h1>
+        </div>
+        
+        <!-- Desktop Navigation -->
+        <div class="nav-menu">
+            <ul class="nav-list">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#enquiry" class="btn-enquiry-nav">Enquiry →</a></li>
+            </ul>
+        </div>
+
+        <!-- Hamburger Button -->
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <ul class="mobile-menu-list">
+        <li><a href="#home" class="mobile-nav-link">🏠 Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">📖 About Us</a></li>
+        <li><a href="#services" class="mobile-nav-link">⭐ Our Services</a></li>
+        <li><a href="#contact" class="mobile-nav-link">📞 Contact Us</a></li>
+        <li><a href="#enquiry" class="mobile-nav-link mobile-btn-enquiry">📝 Enquiry Now</a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+        <div class="social-icons" style="justify-content: center;">
+            <a href="https://www.instagram.com/focuspoint_library" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/919196434387" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:focuspoint011@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p>© 2026 FocusPoint. All rights reserved.</p>
+    </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <span class="hero-badge">✨ Trusted Since 2025 ✨</span>
+            <h1>Shape Your Child's Future with Expert Home Tutors</h1>
+            <p>Personalized learning at your doorstep. FocusPoint brings the best tutors to help your child excel academically with confidence.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Happy Students</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Expert Tutors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Parent Satisfaction</div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#enquiry" class="btn-primary">Book Free Demo →</a>
+                <a href="#about" class="btn-outline">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="/teacher.png" alt="Student studying">
+            <div class="floating-card">
+                <i class="fas fa-chalkboard-user"></i>
+                <div>
+                    <strong>1-on-1 Attention</strong><br>
+                    <small>Customized learning plans</small><br>
+                    <small>ONLINE OR OFFLINE</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section>
+    <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Why Choose FocusPoint?</h2>
+        <p class="section-subtitle animate-on-scroll">We provide the perfect learning environment that helps students thrive</p>
+        <div class="features-grid">
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon"><i class="fas fa-user-graduate"></i></div>
+                <h3>Personalized Attention</h3>
+                <p>One-to-one tutoring customized to your child's learning pace and style.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Regular Progress Tracking</h3>
+                <p>Weekly reports and work on weak subject and parent-teacher meetings to monitor improvement.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Verified Expert Tutors</h3>
+                <p>Background-checked, experienced tutors in all subjects and levels.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+              <div class="feature-icon"><i class="fa-solid fa-bong"></i></div>
+              <h3>Helping In Science Project</h3>
+              <p>Helping in science project and DIY project.</p>
+          </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+    <div class="section-container">
+        <div class="about-grid">
+            <div class="about-text animate-on-scroll">
+                <h3>Dedicated to Excellence in Education</h3>
+                <p>FocusPoint Home Tuition Bureau has been a trusted partner in education for over a decade. We believe every child has unique potential waiting to be unlocked.</p>
+                <p>Our mission is to provide quality education that builds confidence, develops critical thinking, and prepares students for academic success.</p>
+                <ul class="about-list">
+                    <li><i class="fas fa-check-circle"></i> 10+ Years of Educational Excellence</li>
+                    <li><i class="fas fa-check-circle"></i> 500+ Successful Students Across Saidpur-Ghazipur</li>
+                    <li><i class="fas fa-check-circle"></i> Highly Qualified & Experienced Faculty</li>
+                    <li><i class="fas fa-check-circle"></i> Proven Track Record of Result Improvement</li>
+                </ul>
+            </div>
+            <div class="about-image animate-on-scroll">
+              <img src="/team.png" alt="Student studying">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+    <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Our Premium Services</h2>
+        <p class="section-subtitle animate-on-scroll">Comprehensive tuition solutions for every academic need</p>
+        <div class="services-grid">
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">📘</div>
+                <h3>Primary School (Class 1-5)</h3>
+                <p>Foundation building with engaging methods and concept clarity for all subjects.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">📚</div>
+                <h3>Middle School (Class 6-8)</h3>
+                <p>Strong conceptual foundation and exam preparation strategies.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">🎯</div>
+                <h3>High School (Class 9-10)</h3>
+                <p>Board exam focused coaching with regular tests and revision.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">⚡</div>
+                <h3>Senior Secondary (11-12)</h3>
+                <p>Specialized coaching for PCM/PCB with competitive exam edge.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">🏆</div>
+                <h3>Competitive Exams</h3>
+                <p>JEE, NEET, SSC, Banking, Railways - expert guidance and mock tests.</p>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-icon">💻</div>
+                <h3>Online Tuition</h3>
+                <p>Live interactive classes with digital resources and recorded sessions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+    <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Get in Touch</h2>
+        <p class="section-subtitle animate-on-scroll">We're here to answer your questions and help your child succeed</p>
+        <div class="contact-grid">
+            <div class="contact-info-card animate-on-scroll">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Visit Us</h4>
+                <p>Near Pankaj Talkij, Saidpur-Ghazipur</p>
+            </div>
+            <div class="contact-info-card animate-on-scroll">
+                <i class="fas fa-phone-alt"></i>
+                <h4>Call / WhatsApp</h4>
+                <a href="tel:+919196434387">+91 9196434387</a><br>
+                <a href="tel:+919569644387">+91 9569644387</a>
+            </div>
+            <div class="contact-info-card animate-on-scroll">
+                <i class="fas fa-envelope"></i>
+                <h4>Email Us</h4>
+                <a href="mailto:focuspoint011@gmail.com">focuspoint011@gmail.com</a>
+            </div>
+            <div class="contact-info-card animate-on-scroll">
+                <i class="fab fa-instagram"></i>
+                <h4>Follow Us</h4>
+                <a href="https://www.instagram.com/focuspoint_library" target="_blank">@focuspoint_library</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enquiry Form Section -->
+<section id="enquiry">
+    <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Request a Home Tutor</h2>
+        <p class="section-subtitle animate-on-scroll">Fill the form below and we'll contact you within 24 hours</p>
+        <div class="form-wrapper animate-on-scroll">
+            <form id="enquiryForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" id="studentName" placeholder="Student's Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="parentName" placeholder="Parent's Name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="mobile" placeholder="Mobile Number" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <select id="class" required>
+                            <option value="">Select Class</option>
+                            <option>Class 1-5</option>
+                            <option>Class 6-8</option>
+                            <option>Class 9-10</option>
+                            <option>Class 11-12</option>
+                            <option>College Level</option>
+                            <option>Competitive Exam</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select id="subject" required>
+                            <option value="">Select Subject</option>
+                            <option>Mathematics</option>
+                            <option>Physics</option>
+                            <option>Chemistry</option>
+                            <option>Biology</option>
+                            <option>English</option>
+                            <option>Hindi</option>
+                            <option>Sanskrit</option>
+                            <option>Social Studies</option>
+                            <option>Computer Science</option>
+                            <option>All Subjects</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" placeholder="Additional details (preferred timing, location, etc.)" rows="4"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Enquiry →</button>
+                <div id="formStatus" style="margin-top: 15px; text-align: center;"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h4>FocusPoint</h4>
+            <p>Premium home tuition services in Saidpur-Ghazipur. Making quality education accessible.</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/focuspoint_library" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/919196434387" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:focuspoint011@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+            <a href="#enquiry">Request Tutor</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Info</h4>
+            <p>📍 Near Pankaj Talkij, Saidpur-Ghazipur</p>
+            <p>📞 +91 9196434387</p>
+            <p>📞 +91 9569644387</p>
+            <p>✉️ focuspoint011@gmail.com</p>
+        </div>
+        <div class="footer-col">
+            <h4>Working Hours</h4>
+            <p>Monday - Saturday: 9am - 7pm</p>
+            <p>Sunday: Closed</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 FocusPoint Home Tuition Bureau. All rights reserved.</p>
+    </div>
+</footer>
+
+<a href="https://wa.me/919196434387" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<div class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- AI CHATBOT (added without changing style) -->
+<div class="ai-chatbot">
+    <div class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> FocusPoint AI Assistant</h3>
+            <button class="chatbot-close" id="chatbotClose">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message ai">
+                <div class="message-bubble">👋 Hello! I'm FocusPoint AI. Ask me about tuition services, subjects, fees, or anything else!</div>
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbotInput" placeholder="Type your message..." autocomplete="off">
+            <button class="chatbot-send" id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mobile Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+
+    function toggleMenu() {
+        hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('active')) toggleMenu();
+        });
+    });
+
+    // Active link highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function updateActiveLink() {
+        let current = '';
+        const scrollPosition = window.scrollY + 100;
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        });
+        mobileNavLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        });
+    }
+    window.addEventListener('scroll', updateActiveLink);
+    updateActiveLink();
+
+    // Form Submission
+    document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const studentName = document.getElementById('studentName').value;
+        const parentName = document.getElementById('parentName').value;
+        const email = document.getElementById('email').value;
+        const mobile = document.getElementById('mobile').value;
+        const classVal = document.getElementById('class').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        const body = `New Tuition Enquiry from FocusPoint Website%0A%0A━━━━━━━━━━━━━━━━━━%0AStudent Details%0A━━━━━━━━━━━━━━━━━━%0AName: ${studentName}%0AParent: ${parentName}%0AClass: ${classVal}%0ASubject: ${subject}%0A%0A━━━━━━━━━━━━━━━━━━%0AContact%0A━━━━━━━━━━━━━━━━━━%0AEmail: ${email}%0AMobile: ${mobile}%0A%0A━━━━━━━━━━━━━━━━━━%0AAdditional Message%0A━━━━━━━━━━━━━━━━━━%0A${message || 'No additional details'}`;
+        window.location.href = `mailto:focuspoint011@gmail.com?subject=Tuition Enquiry from ${studentName}&body=${body}`;
+        document.getElementById('formStatus').innerHTML = '<span style="color: #e65c2e;">✓ Opening email app. Please click Send to complete enquiry.</span>';
+        setTimeout(() => {
+            document.getElementById('enquiryForm').reset();
+            setTimeout(() => { document.getElementById('formStatus').innerHTML = ''; }, 3000);
+        }, 1000);
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+    // Header scroll effect & scroll top
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        const scrollTop = document.querySelector('.scroll-top');
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+            scrollTop.classList.add('show');
+        } else {
+            header.classList.remove('scrolled');
+            scrollTop.classList.remove('show');
+        }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // AI CHATBOT Logic
+    const chatbotToggle = document.getElementById('chatbotToggle');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatbotClose = document.getElementById('chatbotClose');
+    const chatbotSend = document.getElementById('chatbotSend');
+    const chatbotInput = document.getElementById('chatbotInput');
+    const chatbotMessages = document.getElementById('chatbotMessages');
+
+    function toggleChatbot() {
+        chatbotWindow.classList.toggle('open');
+    }
+
+    chatbotToggle.addEventListener('click', toggleChatbot);
+    chatbotClose.addEventListener('click', toggleChatbot);
+
+    function addMessage(text, sender) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}`;
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        bubble.textContent = text;
+        messageDiv.appendChild(bubble);
+        chatbotMessages.appendChild(messageDiv);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function getBotReply(userMsg) {
+        const msg = userMsg.toLowerCase();
+        if (msg.includes('fee') || msg.includes('cost') || msg.includes('price') || msg.includes('charges')) {
+            return "💰 Our tuition fees vary based on class & subject. Typically ₹1500-₹4000/month. Contact us for exact quote!";
+        } else if (msg.includes('subject') || msg.includes('math') || msg.includes('science') || msg.includes('english')) {
+            return "📚 We cover all major subjects: Maths, Science, English, Hindi, SST, Sanskrit, and competitive exam prep (JEE/NEET).";
+        } else if (msg.includes('class') || msg.includes('grade')) {
+            return "🎓 We offer home tuition from Class 1 to 12, college level, and competitive exams (JEE, NEET, SSC, Banking).";
+        } else if (msg.includes('demo') || msg.includes('free')) {
+            return "✨ Yes! You can book a FREE demo session. Just fill the enquiry form or WhatsApp us at +91 9196434387.";
+        } else if (msg.includes('online') || msg.includes('zoom') || msg.includes('virtual')) {
+            return "💻 Yes, we provide online tuition via Zoom/Google Meet with interactive whiteboard and recorded sessions.";
+        } else if (msg.includes('tutor') || msg.includes('teacher')) {
+            return "👩‍🏫 Our tutors are highly qualified, background-verified, and experienced in their subjects. We match the best tutor for your child.";
+        } else if (msg.includes('contact') || msg.includes('reach') || msg.includes('phone')) {
+            return "📞 You can call/WhatsApp us at +91 9196434387 or email focuspoint011@gmail.com. We're available Mon-Sat 9am-7pm.";
+        } else if (msg.includes('location') || msg.includes('area') || msg.includes('saidpur')) {
+            return "📍 We serve Saidpur-Ghazipur and nearby areas. Our main office is near Pankaj Talkij, Saidpur-Ghazipur.";
+        } else if (msg.includes('thank')) {
+            return "😊 You're welcome! Feel free to ask anything about FocusPoint. Happy learning!";
+        } else {
+            return "🤖 Thanks for your message! For immediate assistance, please call +91 9196434387 or fill the enquiry form. I can answer questions about fees, subjects, classes, demos, and more!";
+        }
+    }
+
+    function sendMessage() {
+        const userText = chatbotInput.value.trim();
+        if (userText === "") return;
+        addMessage(userText, 'user');
+        chatbotInput.value = '';
+        setTimeout(() => {
+            const reply = getBotReply(userText);
+            addMessage(reply, 'ai');
+        }, 500);
+    }
+
+    chatbotSend.addEventListener('click', sendMessage);
+    chatbotInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+</script>
+</body>
+</html>
